@@ -27,17 +27,18 @@ This project was developed as part of an internship assignment to demonstrate CR
 
 3. Restore NuGet Packages
 
-   - Go to Tools → NuGet Package Manager → Manage NuGet Packages for Solution → click Restore.
+   - Visual Studio usually restores packages automatically when you build.
 
 4. Build and Run
 
-   - Press F5 or click Start to launch the application.
+   - In Visual Studio, go to **Build → Build Solution** (or press `Ctrl+Shift+B`).
+   - Then press `F5` or click **Start** to launch the application.
 
 ## 🗄️ Database Setup
 
 1. Open **SQL Server Management Studio (SSMS)**.
 
-2. Create a new database, e.g. **EmployeeDB**.
+2. Create a new database, e.g. `EmployeeDB`.
 
 3. Run the following script:
    ```sql
@@ -54,14 +55,18 @@ This project was developed as part of an internship assignment to demonstrate CR
     Id INT PRIMARY KEY IDENTITY(1,1),
     Name NVARCHAR(100) NOT NULL
    );
-4. Update connection string in **App.config**:
+4. Update connection string in `App.config`
+   - In **Solution Explorer** (right side of Visual Studio), expand your project.  
+   - You will see a file named **App.config** under the project.  
+   - Open it and replace the connection string with your own:
+   
    ```xml
    <connectionStrings>
      <add name="EmployeeDB"
        connectionString="Data Source=YOUR_SERVER_NAME;Initial Catalog=EmployeeDB;Integrated Security=True"
        providerName="System.Data.SqlClient"/>
    </connectionStrings>
-Replace **YOUR_SERVER_NAME** with your SQL Server instance.
+Replace `YOUR_SERVER_NAME` with your SQL Server instance (for example: `DESKTOP-1234\SQLEXPRESS`).
 
 ## 💡 OOP Concepts Applied
 
@@ -70,18 +75,18 @@ Replace **YOUR_SERVER_NAME** with your SQL Server instance.
 
 - **Inheritance**
 
-   - **Employee** is the base class.
+   - `Employee` is the base class.
 
-   - **FullTimeEmployee** and **PartTimeEmployee** inherit from Employee and override salary calculation.
+   - `FullTimeEmployee` and `PartTimeEmployee` inherit from Employee and override salary calculation.
 
 - **Polymorphism**
-   - **CalculateSalary()** is overridden in subclasses to compute pay differently.
+   - `CalculateSalary()` is overridden in subclasses to compute pay differently.
 
 - **Abstraction**
 
-   - **IEmployeeRepository** defines CRUD operations.
+   - `IEmployeeRepository` defines CRUD operations.
 
-   - **EmployeeRepository** implements the interface using ADO.NET.
+   - `EmployeeRepository` implements the interface using ADO.NET.
 
    - The UI layer does not directly talk to the database.
 
