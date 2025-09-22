@@ -21,3 +21,78 @@ This project was developed as part of an internship assignment to demonstrate CR
    ```bash
    git clone https://github.com/kavinduSlW/Employee-Management-System.git
    cd Employee-Management-System
+2. Open in Visual Studio
+
+   - Open EmployeeManagementSystem.sln in Visual Studio (2019/2022).
+
+3. Restore NuGet Packages
+
+   - Go to Tools → NuGet Package Manager → Manage NuGet Packages for Solution → click Restore.
+
+4. Build and Run
+
+   - Press F5 or click Start to launch the application.
+
+## 🗄️ Database Setup
+
+1. Open **SQL Server Management Studio (SSMS)**.
+
+2. Create a new database, e.g. **EmployeeDB**.
+
+3. Run the following script:
+   ```sql
+   CREATE TABLE Employee (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    Name NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(100) NOT NULL,
+    Department NVARCHAR(50),
+    JoiningDate DATE NOT NULL,
+    Salary DECIMAL(18,2) NOT NULL
+   );
+
+   CREATE TABLE Department (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    Name NVARCHAR(100) NOT NULL
+   );
+4. Update connection string in **App.config**:
+   ```xml
+   <connectionStrings>
+     <add name="EmployeeDB"
+       connectionString="Data Source=YOUR_SERVER_NAME;Initial Catalog=EmployeeDB;Integrated Security=True"
+       providerName="System.Data.SqlClient"/>
+   </connectionStrings>
+Replace **YOUR_SERVER_NAME** with your SQL Server instance.
+
+## 💡 OOP Concepts Applied
+
+- **Encapsulation**
+   - Employee properties (Id, Name, Email, etc.) are private fields with public getters/setters.
+
+- **Inheritance**
+
+   - **Employee** is the base class.
+
+   - **FullTimeEmployee** and **PartTimeEmployee** inherit from Employee and override salary calculation.
+
+- **Polymorphism**
+   - **CalculateSalary()** is overridden in subclasses to compute pay differently.
+
+- **Abstraction**
+
+   - **IEmployeeRepository** defines CRUD operations.
+
+   - **EmployeeRepository** implements the interface using ADO.NET.
+
+   - The UI layer does not directly talk to the database.
+
+## ✅ Assumptions Made
+
+- Salary is stored directly in the Employee table.
+
+- Each employee belongs to one department.
+
+- Authentication/Login was not part of the requirements, so it is not implemented.
+
+- CSV export and reporting are done using in-memory DataTable.
+
+- Database connection uses Windows Authentication (can be switched to SQL Authentication if needed).
